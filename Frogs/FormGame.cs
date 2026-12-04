@@ -36,10 +36,17 @@ namespace Frogs
         {
             int column = e.ColumnIndex;
             //MessageBox.Show(e.ColumnIndex.ToString());
+            if (Math.Abs(column - indexEmptyCell) <= 2)
+            {
             gameField[indexEmptyCell] = gameField[column];
             gameField[column] = 0;
             indexEmptyCell = column;
             showGameFild();
+            }
+            else
+            {
+                MessageBox.Show("Некорректный ход");
+            }
         }
     }
 }
