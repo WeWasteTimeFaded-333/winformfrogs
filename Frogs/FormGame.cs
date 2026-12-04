@@ -5,6 +5,7 @@ namespace Frogs
         Bitmap leftFrog, rightFrog, emptyFrog;
         int[] gameField = { 1, 1, 1, 1, 0, 2, 2, 2, 2 };
         int indexEmptyCell = 4;
+        int countSteps = 0;
 
         void showGameFild()
         {
@@ -38,10 +39,12 @@ namespace Frogs
             //MessageBox.Show(e.ColumnIndex.ToString());
             if (Math.Abs(column - indexEmptyCell) <= 2)
             {
-            gameField[indexEmptyCell] = gameField[column];
-            gameField[column] = 0;
-            indexEmptyCell = column;
-            showGameFild();
+                gameField[indexEmptyCell] = gameField[column];
+                gameField[column] = 0;
+                indexEmptyCell = column;
+                showGameFild();
+                countSteps++;
+                labelCountSteps.Text = countSteps.ToString();
             }
             else
             {
